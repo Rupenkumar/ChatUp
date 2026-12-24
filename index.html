@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a14">
+<title>ChatUp</title>
+
+<style>
+:root{
+  --bg:#080a14;
+  --panel:#14182b;
+  --panel2:#101426;
+  --text:#f5f6ff;
+  --muted:#929ab5;
+  --line:#ffffff16;
+  --orange:#ff704d;
+  --pink:#d84cae;
+  --purple:#673cff;
+  --gradient:linear-gradient(110deg,#ff704d,#d84cae,#673cff);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:13px;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+
+.container{
+  width:100%;
+  max-width:900px;
+  margin:auto;
+  padding:16px 15px 100px;
+}
+
+/* AUTH */
+
+.auth-wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.auth-card{
+  width:100%;
+  max-width:400px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:24px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+  font-weight:800;
+}
+
+.auth-card h1{
+  font-size:23px;
+  margin:25px 0 8px;
+}
+
+.field{margin:15px 0}
+
+.field label{
+  display:block;
+  margin-bottom:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.field input{
+  width:100%;
+  background:#0d1020;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:12px;
+  padding:12px 14px;
+  outline:none;
+  font-size:13px;
+}
+
+.field input:focus{border-color:var(--purple)}
+
+.primary{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:12px;
+  background:var(--gradient);
+  color:white;
+  font-size:13px;
+  font-weight:700;
+}
+
+.text-btn{
+  background:none;
+  border:0;
+  color:#d78bff;
+  padding:9px 0;
+  font-size:12px;
+}
+
+.auth-switch{
+  text-align:center;
+  margin-top:15px;
+}
+
+/* HEADER */
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0 24px;
+}
+
+.icon-btn{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--text);
+  font-size:19px;
+}
+
+.top-actions{
+  display:flex;
+  gap:9px;
+}
+
+.search-area{margin-bottom:18px}
+
+.search-area input{
+  width:100%;
+  background:var(--panel);
+  border:1px solid #bd4fc2;
+  color:var(--text);
+  border-radius:25px;
+  padding:12px 16px;
+  outline:none;
+  font-size:13px;
+}
+
+/* TITLES */
+
+.page-title-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:10px 0 18px;
+}
+
+.page-title{
+  font-size:23px;
+  margin:0;
+}
+
+.count{
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* FILTERS */
+
+.filters{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 0 15px;
+}
+
+.filter{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--muted);
+  padding:9px 15px;
+  border-radius:25px;
+  white-space:nowrap;
+  font-size:12px;
+}
+
+.filter.active{
+  background:var(--gradient);
+  border-color:transparent;
+  color:white;
+}
+
+/* CARDS */
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:14px;
+}
+
+.list-row{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 2px;
+  background:none;
+  color:var(--text);
+  border:0;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+}
+
+.list-row:last-child{border-bottom:0}
+
+.row-icon{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:#20243a;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.row-content{
+  flex:1;
+  min-width:0;
+}
+
+.row-title{
+  font-weight:600;
+  font-size:13px;
+}
+
+.row-sub{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.arrow{
+  color:var(--muted);
+  font-size:19px;
+}
+
+/* AVATARS */
+
+.avatar{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--gradient);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+  font-weight:bold;
+  font-size:15px;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.avatar.big{
+  width:110px;
+  height:110px;
+  font-size:30px;
+}
+
+/* CHAT LIST */
+
+.chat-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 3px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+
+.chat-item:last-child{border:0}
+
+.chat-info{
+  flex:1;
+  min-width:0;
+}
+
+.chat-name{
+  font-weight:700;
+  font-size:13px;
+}
+
+.chat-preview{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:65px 15px;
+  line-height:1.6;
+  font-size:13px;
+}
+
+/* PROFILE */
+
+.profile-hero{
+  text-align:center;
+  padding:28px 14px;
+}
+
+.profile-hero .avatar{
+  margin:0 auto 14px;
+}
+
+.change-photo{
+  display:inline-block;
+  color:#d78bff;
+  margin:4px 0 18px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.profile-name{
+  font-size:21px;
+  font-weight:800;
+  margin:5px;
+}
+
+.profile-username{
+  color:var(--muted);
+  margin-top:7px;
+  font-size:13px;
+}
+
+.section-heading{
+  font-size:16px;
+  margin:0 0 12px;
+}
+
+/* SETTINGS */
+
+.settings-input{
+  width:100%;
+  padding:12px;
+  background:#0d1020;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  outline:none;
+  font-size:13px;
+}
+
+/* DRAWER */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:20;
+}
+
+.drawer{
+  position:fixed;
+  z-index:21;
+  top:0;
+  right:0;
+  height:100%;
+  width:min(300px,85%);
+  background:var(--panel);
+  padding:22px 18px;
+  transform:translateX(110%);
+  transition:.25s;
+  border-left:1px solid var(--line);
+}
+
+.drawer.open{transform:translateX(0)}
+
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.drawer button{
+  width:100%;
+  text-align:left;
+  background:none;
+  color:var(--text);
+  border:0;
+  padding:14px 8px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+  position:fixed;
+  z-index:10;
+  bottom:0;
+  left:0;
+  right:0;
+  height:75px;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  background:#111528;
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav-btn{
+  flex:1;
+  height:100%;
+  background:none;
+  border:0;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+}
+
+.nav-btn .nav-icon{font-size:19px}
+
+.nav-btn.active{color:#d78bff}
+.nav-btn.active .nav-icon{color:var(--orange)}
+
+/* CHAT SCREEN */
+
+.chat-screen{
+  position:fixed;
+  inset:0;
+  z-index:15;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+}
+
+.chat-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+}
+
+.chat-messages{
+  flex:1;
+  overflow:auto;
+  padding:15px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.bubble{
+  max-width:75%;
+  padding:9px 12px;
+  border-radius:14px;
+  background:var(--panel);
+  align-self:flex-start;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  line-height:1.4;
+}
+
+.bubble.mine{
+  align-self:flex-end;
+  background:linear-gradient(120deg,#673cff,#a34bd1);
+}
+
+.bubble-time{
+  font-size:9px;
+  opacity:.7;
+  margin-top:5px;
+  text-align:right;
+}
+
+.chat-compose{
+  display:flex;
+  gap:8px;
+  padding:10px;
+  background:var(--panel);
+}
+
+.chat-compose input{
+  flex:1;
+  min-width:0;
+  background:#0d1020;
+  border:1px solid var(--line);
+  color:white;
+  border-radius:22px;
+  padding:11px 14px;
+  font-size:13px;
+}
+
+.chat-compose button{
+  width:42px;
+  border:0;
+  border-radius:50%;
+  background:var(--gradient);
+  color:white;
+  font-size:17px;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  bottom:95px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:50;
+  background:#242943;
+  color:white;
+  border:1px solid var(--line);
+  padding:10px 15px;
+  border-radius:12px;
+  max-width:90%;
+  text-align:center;
+  font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+  .container{
+    padding:12px 13px 95px;
+  }
+
+  .topbar{padding-bottom:20px}
+
+  .card{padding:15px}
+
+  .profile-hero{padding:25px 12px}
+
+  .page-title{font-size:22px}
+
+  .bubble{max-width:80%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTH SCREEN -->
+
+<section id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+
+    <div class="logo">ChatUp</div>
+
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="muted">Private conversations, made simple.</p>
+
+    <form id="authForm">
+
+      <div id="signupFields" class="hidden">
+
+        <div class="field">
+          <label>Full name</label>
+          <input id="signupName" maxlength="50">
+        </div>
+
+        <div class="field">
+          <label>Username</label>
+          <input id="signupUsername" maxlength="20" placeholder="your_username">
+        </div>
+
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input id="authEmail" type="email" required>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="authPassword" type="password" required minlength="6">
+      </div>
+
+      <button class="primary" id="authSubmit">Log In</button>
+
+    </form>
+
+    <button class="text-btn" id="forgotBtn">Forgot password?</button>
+
+    <div class="auth-switch">
+      <span class="muted" id="switchText">Don't have an account?</span>
+      <button class="text-btn" id="switchAuth">Create account</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MAIN APP -->
+
+<section id="appScreen" class="hidden">
+
+  <main class="container">
+
+    <header class="topbar">
+
+      <div class="logo">ChatUp</div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="searchToggle">⌕</button>
+        <button class="icon-btn" id="menuToggle">☰</button>
+      </div>
+
+    </header>
+
+    <div id="searchArea" class="search-area hidden">
+      <input id="searchInput" placeholder="Search chats...">
+    </div>
+
+
+    <!-- CHATS -->
+
+    <section id="chatsPage" class="page">
+
+      <div class="page-title-row">
+        <h1 class="page-title">Chats</h1>
+        <span class="count" id="connectionCount">0 connections</span>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="unread">Unread</button>
+        <button class="filter" data-filter="favorites">Favorites</button>
+      </div>
+
+      <div id="chatList"></div>
+
+    </section>
+
+
+    <!-- PROFILE -->
+
+    <section id="profilePage" class="page hidden">
+
+      <div class="page-title-row">
+        <h1 class="page-title">Profile</h1>
+      </div>
+
+      <div class="card profile-hero">
+
+        <div class="avatar big" id="profileAvatar">U</div>
+
+        <div class="change-photo" id="changePhotoBtn">Change Photo</div>
+
+        <input type="file" id="avatarFile"
+          accept="image/png,image/jpeg,image/webp" hidden>
+
+        <div class="profile-name" id="profileName">Your Name</div>
+
+        <div class="profile-username" id="profileUsername">@username</div>
+
+      </div>
+
+
+      <div class="card">
+
+        <h2 class="section-heading">Account</h2>
+
+        <button class="list-row" data-page="settings">
+
+          <span class="row-icon">⚙</span>
+
+          <span class="row-content">
+            <span class="row-title">Profile settings</span>
+            <span class="row-sub">Edit your name and username</span>
+          </span>
+
+          <span class="arrow">›</span>
+
+        </button>
+
+
+        <button class="list-row" data-page="connections">
+
+          <span class="row-icon">♧</span>
+
+          <span class="row-content">
+            <span class="row-title">My connections</span>
+            <span class="row-sub">View your connected people</span>
+          </span>
+
+          <span class="arrow">›</span>
+
+        </button>
+
+
+        <button class="list-row" data-page="requests">
+
+          <span class="row-icon">♙</span>
+
+          <span class="row-content">
+            <span class="row-title">Connection requests</span>
+            <span class="row-sub">Accept or reject requests</span>
+          </span>
+
+          <span class="arrow">›</span>
+
+        </button>
+
+
+        <button class="list-row" data-page="invite">
+
+          <span class="row-icon">＋</span>
+
+          <span class="row-content">
+            <span class="row-title">Invite a friend</span>
+            <span class="row-sub">Create your private invitation link</span>
+          </span>
+
+          <span class="arrow">›</span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SETTINGS -->
+
+    <section id="settingsPage" class="page hidden">
+
+      <div class="page-title-row">
+        <h1 class="page-title">Settings</h1>
+      </div>
+
+      <div class="card">
+
+        <h2 class="section-heading">Edit Profile</h2>
+
+        <div class="field">
+          <label>Full name</label>
+          <input class="settings-input" id="editFullName">
+        </div>
+
+        <div class="field">
+          <label>Username</label>
+          <input class="settings-input" id="editUsername" maxlength="20">
+        </div>
+
+        <button class="primary" id="saveProfileBtn">Save Changes</button>
+
+      </div>
+
+
+      <div class="card">
+
+        <h2 class="section-heading">Account</h2>
+
+        <div class="list-row">
+
+          <span class="row-icon">✉</span>
+
+          <span class="row-content">
+            <span class="row-title">Email address</span>
+            <span class="row-sub" id="accountEmail">-</span>
+          </span>
+
+        </div>
+
+        <button class="list-row" id="resetPasswordBtn">
+
+          <span class="row-icon">⌑</span>
+
+          <span class="row-content">
+            <span class="row-title">Reset password</span>
+          </span>
+
+          <span class="arrow">›</span>
+
+        </button>
+
+        <button class="list-row" id="logoutBtn">
+
+          <span class="row-icon">↪</span>
+
+          <span class="row-content">
+            <span class="row-title">Log out</span>
+          </span>
+
+          <span class="arrow">›</span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONNECTIONS -->
+
+    <section id="connectionsPage" class="page hidden">
+
+      <div class="page-title-row">
+        <h1 class="page-title">My Connections</h1>
+      </div>
+
+      <div class="card" id="connectionsList"></div>
+
+    </section>
+
+
+    <!-- REQUESTS -->
+
+    <section id="requestsPage" class="page hidden">
+
+      <div class="page-title-row">
+        <h1 class="page-title">Requests</h1>
+      </div>
+
+      <div class="card" id="requestsList"></div>
+
+    </section>
+
+
+    <!-- INVITATION -->
+
+    <section id="invitePage" class="page hidden">
+
+      <div class="page-title-row">
+        <h1 class="page-title">Invite a Friend</h1>
+      </div>
+
+      <div class="card">
+
+        <p class="muted">
+          Create a private invitation link and share it with someone.
+        </p>
+
+        <button class="primary" id="createInviteBtn">
+          Create Invitation Link
+        </button>
+
+        <div id="inviteResult" class="hidden" style="margin-top:16px">
+
+          <input class="settings-input" id="inviteLink" readonly>
+
+          <button class="primary" id="copyInviteBtn" style="margin-top:10px">
+            Copy Link
+          </button>
+
+          <button class="text-btn" id="shareInviteBtn">Share Link</button>
+
+          <button class="text-btn" id="revokeInviteBtn">Revoke Link</button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CALLS -->
+
+    <section id="callsPage" class="page hidden">
+
+      <div class="page-title-row">
+        <h1 class="page-title">Calls</h1>
+      </div>
+
+      <div class="empty">Calling feature is coming later.</div>
+
+    </section>
+
+
+    <!-- UPDATES -->
+
+    <section id="updatesPage" class="page hidden">
+
+      <div class="page-title-row">
+        <h1 class="page-title">Updates</h1>
+      </div>
+
+      <div class="empty">Updates will appear here.</div>
+
+    </section>
+
+  </main>
+
+
+  <!-- BOTTOM NAV -->
+
+  <nav class="bottom-nav">
+
+    <button class="nav-btn active" data-page="chats">
+      <span class="nav-icon">▣</span>
+      Chats
+    </button>
+
+    <button class="nav-btn" data-page="calls">
+      <span class="nav-icon">☎</span>
+      Calls
+    </button>
+
+    <button class="nav-btn" data-page="updates">
+      <span class="nav-icon">◉</span>
+      Updates
+    </button>
+
+    <button class="nav-btn" data-page="profile">
+      <span class="nav-icon">♙</span>
+      Profile
+    </button>
+
+  </nav>
+
+</section>
+
+
+<!-- DRAWER -->
+
+<div id="overlay" class="overlay hidden"></div>
+
+<aside id="drawer" class="drawer">
+
+  <div class="drawer-head">
+    <div class="logo">ChatUp</div>
+    <button class="icon-btn" id="closeDrawer">×</button>
+  </div>
+
+  <button data-page="profile">♙　 My Profile</button>
+  <button data-page="connections">♧　 My Connections</button>
+  <button data-page="requests">♙　 Connection Requests</button>
+  <button data-page="invite">＋　 Invite a Friend</button>
+  <button data-page="settings">⚙　 Settings</button>
+  <button id="drawerLogout">↪　 Log Out</button>
+
+</aside>
+
+
+<!-- CHAT WINDOW -->
+
+<section id="chatScreen" class="chat-screen hidden">
+
+  <header class="chat-header">
+
+    <button class="icon-btn" id="backToChats">‹</button>
+
+    <div class="avatar" id="chatAvatar">U</div>
+
+    <div style="flex:1;min-width:0">
+
+      <div id="chatPersonName" style="font-weight:bold;font-size:13px">
+        Chat
+      </div>
+
+      <div class="small muted">ChatUp connection</div>
+
+    </div>
+
+  </header>
+
+  <div id="chatMessages" class="chat-messages"></div>
+
+  <form id="messageForm" class="chat-compose">
+
+    <input id="messageInput"
+      placeholder="Type a message..."
+      autocomplete="off">
+
+    <button type="submit">➤</button>
+
+  </form>
+
+</section>
+
+
+<div id="toast" class="toast hidden"></div>
+
+
+<script type="module">
+
+import {createClient}
+from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+
+/* SUPABASE CONFIG */
+
+const SUPABASE_URL =
+"https://bogotesfmvhpaddbhtzj.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_Gc2VvV9cVV0brwOYyhm1GQ_Ipwikp7Z";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+let user = null;
+let profile = null;
+let connections = [];
+let currentChat = null;
+let messageChannel = null;
+let currentInviteCode = null;
+let authMode = "login";
+let currentFilter = "all";
+let toastTimer;
+
+
+/* HELPERS */
+
+const $ = id => document.getElementById(id);
+
+
+function toast(message){
+
+  $("toast").textContent = message;
+
+  $("toast").classList.remove("hidden");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(()=>{
+    $("toast").classList.add("hidden");
+  },2800);
+
+}
+
+
+function safe(value){
+  return String(value ?? "");
+}
+
+
+function initials(name){
+  return safe(name).trim().charAt(0).toUpperCase() || "U";
+}
+
+
+function setAvatar(element,person){
+
+  element.innerHTML = "";
+
+  if(person?.avatar_url){
+
+    const img = document.createElement("img");
+
+    img.src = person.avatar_url;
+    img.alt = "";
+
+    element.appendChild(img);
+
+  }else{
+
+    element.textContent =
+      initials(person?.full_name || person?.username);
+
+  }
+
+}
+
+
+/* PAGE NAVIGATION */
+
+function showPage(name){
+
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.add("hidden");
+  });
+
+  const page = $(name+"Page");
+
+  if(page) page.classList.remove("hidden");
+
+
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+
+    b.classList.toggle(
+      "active",
+      b.dataset.page===name
+    );
+
+  });
+
+
+  $("searchArea").classList.add("hidden");
+  $("searchInput").value = "";
+
+  closeDrawer();
+
+
+  if(name==="profile") renderProfile();
+  if(name==="settings") renderSettings();
+  if(name==="connections") loadConnections();
+  if(name==="requests") loadRequests();
+  if(name==="chats") loadConnections();
+
+}
+
+
+/* DRAWER */
+
+function openDrawer(){
+
+  $("drawer").classList.add("open");
+  $("overlay").classList.remove("hidden");
+
+}
+
+
+function closeDrawer(){
+
+  $("drawer").classList.remove("open");
+  $("overlay").classList.add("hidden");
+
+}
+
+
+/* AUTH */
+
+function setAuthMode(mode){
+
+  authMode = mode;
+
+  const signup = mode==="signup";
+
+  $("signupFields").classList.toggle("hidden",!signup);
+
+  $("authTitle").textContent =
+    signup ? "Create Account" : "Welcome back";
+
+  $("authSubmit").textContent =
+    signup ? "Create Account" : "Log In";
+
+  $("switchText").textContent =
+    signup ? "Already have an account?" : "Don't have an account?";
+
+  $("switchAuth").textContent =
+    signup ? "Log in" : "Create account";
+
+  $("forgotBtn").classList.toggle("hidden",signup);
+
+}
+
+
+$("switchAuth").onclick = ()=>{
+
+  setAuthMode(authMode==="login"?"signup":"login");
+
+};
+
+
+$("authForm").addEventListener("submit",async e=>{
+
+  e.preventDefault();
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  try{
+
+    if(authMode==="signup"){
+
+      const full_name = $("signupName").value.trim();
+
+      const username =
+        $("signupUsername").value.trim().toLowerCase();
+
+
+      if(!full_name ||
+         !/^[a-z0-9_]{3,20}$/.test(username)){
+
+        toast("Enter a valid name and username.");
+        return;
+
+      }
+
+
+      const {data,error} = await supabase.auth.signUp({
+
+        email,
+        password,
+
+        options:{
+          data:{
+            full_name,
+            username
+          }
+        }
+
+      });
+
+
+      if(error) throw error;
+
+
+      if(!data.session){
+
+        toast("Account created. Confirm your email, then log in.");
+
+      }else{
+
+        toast("Account created.");
+
+        await startApp(data.session.user);
+
+      }
+
+    }else{
+
+      const {data,error} =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if(error) throw error;
+
+      await startApp(data.user);
+
+    }
+
+  }catch(err){
+
+    toast(err.message);
+
+  }
+
+});
+
+
+$("forgotBtn").onclick = async()=>{
+
+  const email = $("authEmail").value.trim();
+
+  if(!email){
+
+    toast("Enter your email first.");
+    return;
+
+  }
+
+  const {error} =
+    await supabase.auth.resetPasswordForEmail(email);
+
+  toast(
+    error
+    ? error.message
+    : "Password reset email sent."
+  );
+
+};
+
+
+/* SESSION */
+
+async function startApp(authUser){
+
+  user = authUser;
+
+  $("authScreen").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+
+  try{
+
+    await loadProfile();
+    await loadConnections();
+    await loadRequests();
+
+    setupMessageRealtime();
+
+    await handleInviteFromURL();
+
+    showPage("chats");
+
+  }catch(err){
+
+    toast(err.message);
+
+  }
+
+}
+
+
+async function loadProfile(){
+
+  const {data,error} = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if(error) throw error;
+
+  profile = data || {
+
+    id:user.id,
+
+    full_name:user.user_metadata?.full_name || "ChatUp User",
+
+    username:user.user_metadata?.username || "",
+
+    avatar_url:null
+
+  };
+
+  renderProfile();
+
+}
+
+
+function renderProfile(){
+
+  if(!profile)return;
+
+  setAvatar($("profileAvatar"),profile);
+
+  $("profileName").textContent =
+    profile.full_name || "ChatUp User";
+
+  $("profileUsername").textContent =
+    "@"+(profile.username || "username");
+
+}
+
+
+function renderSettings(){
+
+  if(!profile)return;
+
+  $("editFullName").value = profile.full_name || "";
+
+  $("editUsername").value = profile.username || "";
+
+  $("accountEmail").textContent = user?.email || "-";
+
+}
+
+
+/* SAVE PROFILE */
+
+$("saveProfileBtn").onclick = async()=>{
+
+  const full_name =
+    $("editFullName").value.trim();
+
+  const username =
+    $("editUsername").value.trim().toLowerCase();
+
+
+  if(!full_name ||
+     !/^[a-z0-9_]{3,20}$/.test(username)){
+
+    toast("Name or username is invalid.");
+    return;
+
+  }
+
+
+  const {data,error} = await supabase
+    .from("profiles")
+    .update({
+      full_name,
+      username,
+      updated_at:new Date().toISOString()
+    })
+    .eq("id",user.id)
+    .select()
+    .single();
+
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+
+  profile = data;
+
+  renderProfile();
+
+  toast("Profile updated.");
+
+  showPage("profile");
+
+};
+
+
+/* AVATAR */
+
+$("changePhotoBtn").onclick = ()=>{
+
+  $("avatarFile").click();
+
+};
+
+
+$("avatarFile").onchange = async()=>{
+
+  const file = $("avatarFile").files[0];
+
+  if(!file)return;
+
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+
+    toast("Choose JPG, PNG or WEBP.");
+    return;
+
+  }
+
+
+  if(file.size>2*1024*1024){
+
+    toast("Image must be under 2 MB.");
+    return;
+
+  }
+
+
+  try{
+
+    const ext = file.name.split(".").pop().toLowerCase();
+
+    const path = `${user.id}/${Date.now()}.${ext}`;
+
+
+    const {error:uploadError} =
+      await supabase.storage
+        .from("avatars")
+        .upload(path,file,{
+          upsert:true,
+          contentType:file.type
+        });
+
+
+    if(uploadError) throw uploadError;
+
+
+    const {data:urlData} =
+      supabase.storage.from("avatars").getPublicUrl(path);
+
+
+    const oldUrl = profile.avatar_url;
+
+
+    const {data,error} = await supabase
+      .from("profiles")
+      .update({
+        avatar_url:urlData.publicUrl,
+        updated_at:new Date().toISOString()
+      })
+      .eq("id",user.id)
+      .select()
+      .single();
+
+
+    if(error) throw error;
+
+
+    profile = data;
+
+    renderProfile();
+
+
+    if(oldUrl){
+
+      try{
+
+        const oldPath =
+          oldUrl.split("/avatars/")[1]?.split("?")[0];
+
+        if(oldPath){
+
+          await supabase.storage
+            .from("avatars")
+            .remove([decodeURIComponent(oldPath)]);
+
+        }
+
+      }catch(e){}
+
+    }
+
+
+    toast("Profile photo updated.");
+
+  }catch(err){
+
+    toast(err.message);
+
+  }
+
+};
+
+
+/* CONNECTIONS */
+
+async function loadConnections(){
+
+  if(!user)return;
+
+
+  const {data,error} = await supabase
+    .from("connections")
+    .select("user_one_id,user_two_id")
+    .or(
+      `user_one_id.eq.${user.id},user_two_id.eq.${user.id}`
+    );
+
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+
+  const ids = (data||[]).map(c=>
+
+    c.user_one_id===user.id
+      ? c.user_two_id
+      : c.user_one_id
+
+  );
+
+
+  if(!ids.length){
+
+    connections=[];
+
+    renderConnections();
+    renderChatList();
+
+    return;
+
+  }
+
+
+  const {data:people,error:peopleError} =
+    await supabase
+      .from("profiles")
+      .select("*")
+      .in("id",ids);
+
+
+  if(peopleError){
+
+    toast(peopleError.message);
+    return;
+
+  }
+
+
+  connections = people || [];
+
+  await loadChatPreviews();
+
+  renderConnections();
+  renderChatList();
+
+}
+
+
+async function loadChatPreviews(){
+
+  for(const person of connections){
+
+    const {data} = await supabase
+      .from("messages")
+      .select("message,created_at,sender_id,is_read")
+      .or(
+        `and(sender_id.eq.${user.id},receiver_id.eq.${person.id}),and(sender_id.eq.${person.id},receiver_id.eq.${user.id})`
+      )
+      .order("created_at",{ascending:false})
+      .limit(1);
+
+    person.lastMessage = data?.[0] || null;
+
+  }
+
+}
+
+
+/* RENDER CONNECTIONS */
+
+function renderConnections(){
+
+  $("connectionCount").textContent =
+    `${connections.length} connections`;
+
+  const box = $("connectionsList");
+
+  if(!box)return;
+
+  box.innerHTML = "";
+
+
+  if(!connections.length){
+
+    box.innerHTML =
+      '<div class="empty">No connections yet.<br>Invite a friend to start chatting.</div>';
+
+    return;
+
+  }
+
+
+  connections.forEach(person=>{
+
+    const row = document.createElement("button");
+
+    row.className = "list-row";
+
+
+    const av = document.createElement("span");
+
+    av.className = "avatar";
+
+    setAvatar(av,person);
+
+
+    const content = document.createElement("span");
+
+    content.className = "row-content";
+
+
+    const title = document.createElement("span");
+
+    title.className = "row-title";
+
+    title.textContent =
+      person.full_name || person.username;
+
+
+    const sub = document.createElement("span");
+
+    sub.className = "row-sub";
+
+    sub.textContent = "@"+(person.username||"");
+
+
+    content.append(title,sub);
+
+
+    const arrow = document.createElement("span");
+
+    arrow.className = "arrow";
+
+    arrow.textContent = "›";
+
+
+    row.append(av,content,arrow);
+
+    row.onclick = ()=>openChat(person);
+
+    box.append(row);
+
+  });
+
+}
+
+
+/* CHAT LIST */
+
+function renderChatList(){
+
+  const box = $("chatList");
+
+  box.innerHTML = "";
+
+  let list = [...connections];
+
+
+  const query =
+    $("searchInput").value.trim().toLowerCase();
+
+
+  if(query){
+
+    list = list.filter(p=>
+
+      (p.full_name||"").toLowerCase().includes(query) ||
+
+      (p.username||"").toLowerCase().includes(query)
+
+    );
+
+  }
+
+
+  if(currentFilter==="unread"){
+
+    list = list.filter(p=>
+
+      p.lastMessage &&
+      p.lastMessage.sender_id===p.id &&
+      !p.lastMessage.is_read
+
+    );
+
+  }
+
+
+  if(currentFilter==="favorites"){
+
+    list=[];
+
+  }
+
+
+  if(!list.length){
+
+    box.innerHTML = connections.length
+
+      ? '<div class="empty">No chats found.</div>'
+
+      : '<div class="empty">No connections yet.<br>Invite a friend to start chatting.</div>';
+
+    return;
+
+  }
+
+
+  list.forEach(person=>{
+
+    const row = document.createElement("div");
+
+    row.className = "chat-item";
+
+
+    const av = document.createElement("div");
+
+    av.className = "avatar";
+
+    setAvatar(av,person);
+
+
+    const info = document.createElement("div");
+
+    info.className = "chat-info";
+
+
+    const name = document.createElement("div");
+
+    name.className = "chat-name";
+
+    name.textContent =
+      person.full_name || person.username;
+
+
+    const preview = document.createElement("div");
+
+    preview.className = "chat-preview";
+
+    preview.textContent =
+      person.lastMessage?.message || "Start a conversation";
+
+
+    info.append(name,preview);
+
+    row.append(av,info);
+
+    row.onclick = ()=>openChat(person);
+
+    box.append(row);
+
+  });
+
+}
+
+
+/* FILTERS */
+
+document.querySelectorAll(".filter").forEach(btn=>{
+
+  btn.onclick = ()=>{
+
+    document.querySelectorAll(".filter").forEach(b=>
+      b.classList.remove("active")
+    );
+
+    btn.classList.add("active");
+
+    currentFilter = btn.dataset.filter;
+
+    renderChatList();
+
+  };
+
+});
+
+
+/* OPEN CHAT */
+
+async function openChat(person){
+
+  currentChat = person;
+
+  $("chatPersonName").textContent =
+    person.full_name || person.username;
+
+  setAvatar($("chatAvatar"),person);
+
+  $("chatScreen").classList.remove("hidden");
+
+  await loadMessages();
+
+
+  await supabase
+    .from("messages")
+    .update({is_read:true})
+    .eq("sender_id",person.id)
+    .eq("receiver_id",user.id)
+    .eq("is_read",false);
+
+}
+
+
+$("backToChats").onclick = ()=>{
+
+  $("chatScreen").classList.add("hidden");
+
+  currentChat = null;
+
+  loadConnections();
+
+};
+
+
+/* LOAD MESSAGES */
+
+async function loadMessages(){
+
+  if(!currentChat)return;
+
+
+  const {data,error} = await supabase
+    .from("messages")
+    .select("*")
+    .or(
+      `and(sender_id.eq.${user.id},receiver_id.eq.${currentChat.id}),and(sender_id.eq.${currentChat.id},receiver_id.eq.${user.id})`
+    )
+    .order("created_at",{ascending:true})
+    .limit(200);
+
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+
+  const box = $("chatMessages");
+
+  box.innerHTML = "";
+
+
+  (data||[]).forEach(addMessageBubble);
+
+  box.scrollTop = box.scrollHeight;
+
+}
+
+
+/* MESSAGE BUBBLE */
+
+function addMessageBubble(msg){
+
+  const box = $("chatMessages");
+
+  const bubble = document.createElement("div");
+
+  bubble.className =
+    "bubble"+(msg.sender_id===user.id?" mine":"");
+
+
+  const text = document.createElement("div");
+
+  text.textContent = msg.message;
+
+
+  const time = document.createElement("div");
+
+  time.className = "bubble-time";
+
+  time.textContent =
+    new Date(msg.created_at).toLocaleTimeString([],{
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+
+
+  bubble.append(text,time);
+
+  box.append(bubble);
+
+  box.scrollTop = box.scrollHeight;
+
+}
+
+
+/* SEND MESSAGE */
+
+$("messageForm").onsubmit = async e=>{
+
+  e.preventDefault();
+
+  const message = $("messageInput").value.trim();
+
+  if(!message || !currentChat)return;
+
+
+  $("messageInput").value = "";
+
+
+  const {data,error} = await supabase
+    .from("messages")
+    .insert({
+
+      sender_id:user.id,
+
+      receiver_id:currentChat.id,
+
+      message,
+
+      is_read:false
+
+    })
+    .select()
+    .single();
+
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+
+  addMessageBubble(data);
+
+  loadConnections();
+
+};
+
+
+/* REALTIME */
+
+function setupMessageRealtime(){
+
+  if(messageChannel){
+
+    supabase.removeChannel(messageChannel);
+
+  }
+
+
+  messageChannel = supabase
+    .channel("chatup-messages-"+user.id)
+    .on(
+      "postgres_changes",
+      {
+        event:"INSERT",
+        schema:"public",
+        table:"messages",
+        filter:`receiver_id=eq.${user.id}`
+      },
+      payload=>{
+
+        const msg = payload.new;
+
+        if(currentChat && msg.sender_id===currentChat.id){
+
+          addMessageBubble(msg);
+
+          supabase.from("messages")
+            .update({is_read:true})
+            .eq("id",msg.id);
+
+        }
+
+        loadConnections();
+
+      }
+    )
+    .subscribe();
+
+}
+
+
+/* INVITATIONS */
+
+$("createInviteBtn").onclick = async()=>{
+
+  const {data,error} =
+    await supabase.rpc("create_invitation");
+
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+
+  const code =
+    typeof data==="string"
+      ? data
+      : data?.invite_code || data?.code;
+
+
+  if(!code){
+
+    toast("Invitation code was not returned.");
+    return;
+
+  }
+
+
+  currentInviteCode = code;
+
+
+  const link =
+    location.origin+
+    location.pathname+
+    "?invite="+
+    encodeURIComponent(code);
+
+
+  $("inviteLink").value = link;
+
+  $("inviteResult").classList.remove("hidden");
+
+};
+
+
+$("copyInviteBtn").onclick = async()=>{
+
+  const value = $("inviteLink").value;
+
+  try{
+
+    await navigator.clipboard.writeText(value);
+
+    toast("Link copied.");
+
+  }catch(e){
+
+    $("inviteLink").select();
+
+    document.execCommand("copy");
+
+    toast("Copy the selected link if needed.");
+
+  }
+
+};
+
+
+$("shareInviteBtn").onclick = async()=>{
+
+  const url = $("inviteLink").value;
+
+  if(navigator.share){
+
+    try{
+
+      await navigator.share({
+        title:"Join me on ChatUp",
+        url
+      });
+
+    }catch(e){}
+
+  }else{
+
+    $("inviteLink").select();
+
+    document.execCommand("copy");
+
+    toast("Link copied. Share it with your friend.");
+
+  }
+
+};
+
+
+$("revokeInviteBtn").onclick = async()=>{
+
+  if(!currentInviteCode){
+
+    toast("No active invitation.");
+
+    return;
+
+  }
+
+
+  const {error} = await supabase.rpc(
+    "revoke_invitation",
+    {p_code:currentInviteCode}
+  );
+
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+
+  currentInviteCode = null;
+
+  $("inviteResult").classList.add("hidden");
+
+  toast("Invitation revoked.");
+
+};
+
+
+/* HANDLE INVITATION URL */
+
+async function handleInviteFromURL(){
+
+  const code =
+    new URLSearchParams(location.search).get("invite");
+
+  if(!code)return;
+
+
+  const choice = confirm(
+    "You have received a ChatUp invitation. Send a connection request?"
+  );
+
+  if(!choice)return;
+
+
+  const {error} = await supabase.rpc(
+    "send_invitation_request",
+    {p_code:code}
+  );
+
+
+  if(error){
+
+    toast(error.message);
+
+  }else{
+
+    toast("Connection request sent.");
+
+  }
+
+}
+
+
+/* REQUESTS */
+
+async function loadRequests(){
+
+  if(!user)return;
+
+
+  const {data,error} = await supabase
+    .from("invitation_requests")
+    .select(
+      "id,requester_id,status,created_at,invitations!inner(inviter_id)"
+    )
+    .eq("status","pending")
+    .eq("invitations.inviter_id",user.id);
+
+
+  if(error)return;
+
+
+  const box = $("requestsList");
+
+  if(!box)return;
+
+  box.innerHTML = "";
+
+
+  if(!data?.length){
+
+    box.innerHTML =
+      '<div class="empty">No pending requests.</div>';
+
+    return;
+
+  }
+
+
+  for(const request of data){
+
+    const {data:person} = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id",request.requester_id)
+      .maybeSingle();
+
+
+    const row = document.createElement("div");
+
+    row.className = "list-row";
+
+
+    const av = document.createElement("span");
+
+    av.className = "avatar";
+
+    setAvatar(av,person);
+
+
+    const content = document.createElement("span");
+
+    content.className = "row-content";
+
+
+    const title = document.createElement("span");
+
+    title.className = "row-title";
+
+    title.textContent =
+      person?.full_name || person?.username || "New user";
+
+
+    const sub = document.createElement("span");
+
+    sub.className = "row-sub";
+
+    sub.textContent = "Wants to connect";
+
+
+    content.append(title,sub);
+
+
+    const accept = document.createElement("button");
+
+    accept.textContent = "✓";
+
+    accept.className = "icon-btn";
+
+    accept.style.width = "40px";
+    accept.style.height = "40px";
+
+    accept.onclick = ()=>respondRequest(request.id,"accept");
+
+
+    const reject = document.createElement("button");
+
+    reject.textContent = "×";
+
+    reject.className = "icon-btn";
+
+    reject.style.width = "40px";
+    reject.style.height = "40px";
+
+    reject.onclick = ()=>respondRequest(request.id,"reject");
+
+
+    row.append(av,content,accept,reject);
+
+    box.append(row);
+
+  }
+
+}
+
+
+/* RESPOND REQUEST */
+
+async function respondRequest(id,decision){
+
+  const {error} = await supabase.rpc(
+    "respond_to_invitation",
+    {
+      p_request_id:id,
+      p_decision:decision
+    }
+  );
+
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+
+  toast(
+    decision==="accept"
+      ? "Request accepted."
+      : "Request rejected."
+  );
+
+
+  await loadRequests();
+
+  await loadConnections();
+
+}
+
+
+/* NAVIGATION */
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    showPage(btn.dataset.page);
+
+  });
+
+});
+
+
+/* SEARCH */
+
+$("searchToggle").onclick = ()=>{
+
+  $("searchArea").classList.toggle("hidden");
+
+
+  if(!$("searchArea").classList.contains("hidden")){
+
+    $("searchInput").focus();
+
+  }else{
+
+    $("searchInput").value = "";
+
+    renderChatList();
+
+  }
+
+};
+
+
+$("searchInput").oninput = renderChatList;
+
+
+/* DRAWER BUTTONS */
+
+$("menuToggle").onclick = openDrawer;
+
+$("closeDrawer").onclick = closeDrawer;
+
+$("overlay").onclick = closeDrawer;
+
+
+/* LOGOUT */
+
+async function logout(){
+
+  if(messageChannel){
+
+    await supabase.removeChannel(messageChannel);
+
+    messageChannel = null;
+
+  }
+
+
+  await supabase.auth.signOut();
+
+
+  user = null;
+
+  profile = null;
+
+  connections = [];
+
+  currentChat = null;
+
+
+  $("chatScreen").classList.add("hidden");
+
+  $("appScreen").classList.add("hidden");
+
+  $("authScreen").classList.remove("hidden");
+
+  closeDrawer();
+
+}
+
+
+$("logoutBtn").onclick = logout;
+
+$("drawerLogout").onclick = logout;
+
+
+/* RESET PASSWORD */
+
+$("resetPasswordBtn").onclick = async()=>{
+
+  if(!user?.email)return;
+
+
+  const {error} =
+    await supabase.auth.resetPasswordForEmail(user.email);
+
+
+  toast(
+    error
+      ? "Could not send reset email."
+      : "Password reset email sent."
+  );
+
+};
+
+
+/* STARTUP */
+
+const {
+  data:{session}
+} = await supabase.auth.getSession();
+
+
+if(session){
+
+  await startApp(session.user);
+
+}
+
+
+supabase.auth.onAuthStateChange((event,session)=>{
+
+  if(event==="SIGNED_OUT"){
+
+    user = null;
+
+    $("appScreen").classList.add("hidden");
+
+    $("authScreen").classList.remove("hidden");
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
