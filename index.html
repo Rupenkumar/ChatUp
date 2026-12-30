@@ -9,7 +9,7 @@
 :root{--bg:#080a14;--panel:#14182b;--panel2:#101426;--text:#f5f6ff;--muted:#929ab5;--line:#ffffff16;--orange:#ff704d;--pink:#d84cae;--purple:#673cff;--gradient:linear-gradient(110deg,#ff704d,#d84cae,#673cff)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:13px}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:11px}
 .container{width:100%;max-width:900px;margin:auto;padding:16px 15px 100px}
-.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}.auth-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.auth-card h1{font-size:23px;margin:25px 0 8px}.field{margin:15px 0}.field label{display:block;margin-bottom:8px;color:var(--muted);font-size:12px}.field input{width:100%;background:#0d1020;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;outline:none;font-size:13px}.field input:focus{border-color:var(--purple)}.primary{width:100%;padding:12px;border:0;border-radius:12px;background:var(--gradient);color:white;font-size:13px;font-weight:700}.text-btn{background:none;border:0;color:#d78bff;padding:9px 0;font-size:12px}.auth-switch{text-align:center;margin-top:15px}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}.auth-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.auth-card h1{font-size:23px;margin:25px 0 8px}.field{margin:15px 0}.field label{display:block;margin-bottom:8px;color:var(--muted);font-size:12px}.field input{width:100%;background:#0d1020;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;outline:none;font-size:13px}.field input:focus{border-color:var(--purple)}.primary{width:100%;padding:12px;border:0;border-radius:12px;background:var(--gradient);color:white;font-size:13px;font-weight:700}.text-btn{background:none;border:0;color:#d78bff;padding:9px 0;font-size:12px}.auth-switch{text-align:center;margin-top:15px}.recovery-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.recovery-box h2{font-size:18px;margin:0 0 8px}.recovery-box p{line-height:1.5;margin:0 0 12px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 24px}.icon-btn{width:45px;height:45px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:19px;position:relative}.top-actions{display:flex;gap:9px}.search-area{margin-bottom:18px}.search-area input{width:100%;background:var(--panel);border:1px solid #bd4fc2;color:var(--text);border-radius:25px;padding:12px 16px;outline:none;font-size:13px}
 .page-title-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 18px}.page-title{font-size:23px;margin:0}.count{color:var(--muted);font-size:11px}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 15px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 15px;border-radius:25px;white-space:nowrap;font-size:12px}.filter.active{background:var(--gradient);border-color:transparent;color:white}
@@ -40,6 +40,15 @@
     <div class="field"><label>Password</label><input id="authPassword" type="password" required minlength="6"></div>
     <button class="primary" id="authSubmit">Log In</button>
   </form>
+  <div id="recoveryBox" class="recovery-box hidden">
+    <h2>Set a new password</h2>
+    <p class="muted">Choose a new password for your ChatUp account.</p>
+    <form id="recoveryForm">
+      <div class="field"><label>New password</label><input id="newPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+      <div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+      <button class="primary" id="updatePasswordBtn" type="submit">Update Password</button>
+    </form>
+  </div>
   <button class="text-btn" id="forgotBtn">Forgot password?</button>
   <div class="auth-switch"><span class="muted" id="switchText">Don't have an account?</span> <button class="text-btn" id="switchAuth">Create account</button></div>
 </div></section>
@@ -135,6 +144,7 @@ if(urlInviteCode)sessionStorage.setItem("chatup_pending_invite",urlInviteCode);
 let pendingInviteCode=urlInviteCode||sessionStorage.getItem("chatup_pending_invite")||"";
 let user=null,profile=null,connections=[],currentChat=null,messageChannel=null,currentInviteCode=null;
 let authMode="login",currentFilter="all",toastTimer=null,realtimeRefreshTimer=null;
+let recoveryMode=false;
 let preferences=new Map(),unreadCounts=new Map(),blockedIds=new Set(),otherProfilePerson=null;
 let latestOwnMessageId=null;
 let currentPage="chats",previousPage="chats";
@@ -230,6 +240,50 @@ function setAuthMode(mode){
 }
 
 $("switchAuth").onclick=()=>setAuthMode(authMode==="login"?"signup":"login");
+
+function showRecoveryForm(){
+ recoveryMode=true;
+ $("authScreen").classList.remove("hidden");
+ $("appScreen").classList.add("hidden");
+ $("authTitle").textContent="Reset your password";
+ $("authForm").classList.add("hidden");
+ $("forgotBtn").classList.add("hidden");
+ $("switchText").parentElement.classList.add("hidden");
+ $("recoveryBox").classList.remove("hidden");
+ $("newPassword").value="";
+ $("confirmPassword").value="";
+}
+
+$("recoveryForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const password=$("newPassword").value;
+ const confirmation=$("confirmPassword").value;
+ if(password.length<6){toast("Password must be at least 6 characters.");return}
+ if(password!==confirmation){toast("Passwords do not match.");return}
+ const btn=$("updatePasswordBtn");
+ btn.disabled=true;
+ btn.textContent="Updating...";
+ try{
+  const {error}=await supabase.auth.updateUser({password});
+  if(error)throw error;
+  recoveryMode=false;
+  $("recoveryBox").classList.add("hidden");
+  $("authForm").classList.remove("hidden");
+  $("switchText").parentElement.classList.remove("hidden");
+  $("authTitle").textContent="Welcome back";
+  $("authPassword").value="";
+  $("newPassword").value="";
+  $("confirmPassword").value="";
+  setAuthMode("login");
+  await supabase.auth.signOut();
+  toast("Password updated. Log in with your new password.");
+ }catch(err){
+  toast(err.message||"Could not update password.");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Update Password";
+ }
+});
 
 $("authForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -1438,16 +1492,20 @@ $("resetPasswordBtn").onclick=async()=>{
  toast(error?"Could not send reset email.":"Password reset email sent.");
 };
 
-const {data:{session}}=await supabase.auth.getSession();
-if(session)await startApp(session.user);
-
 supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  showRecoveryForm();
+  return;
+ }
  if(event==="SIGNED_OUT"){
   user=null;
   $("appScreen").classList.add("hidden");
   $("authScreen").classList.remove("hidden");
  }
 });
+
+const {data:{session}}=await supabase.auth.getSession();
+if(session&&!recoveryMode)await startApp(session.user);
 </script>
 </body>
 </html>
